@@ -1,0 +1,51 @@
+{
+  "name": "jsx-viewer",
+  "version": "1.0.0",
+  "description": "Standalone JSX component viewer for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "copy-libs": "node scripts/copy-libs.js",
+    "postinstall": "node scripts/copy-libs.js",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.0",
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.34.5"
+  },
+  "dependencies": {
+    "@babel/standalone": "^7.26.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "build": {
+    "appId": "com.jsxviewer.app",
+    "productName": "JSX_Viewer",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "portable": {
+      "artifactName": "${productName}_${version}.${ext}"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "lib/**"
+    ],
+    "asar": true
+  }
+}

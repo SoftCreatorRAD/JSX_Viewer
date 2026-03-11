@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a2744"/>
+      <stop offset="100%" style="stop-color:#0d1829"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5b9cf5"/>
+      <stop offset="100%" style="stop-color:#3b7dd8"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f7a84b"/>
+      <stop offset="100%" style="stop-color:#e88a2a"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect x="8" y="8" width="240" height="240" rx="40" ry="40" fill="url(#bg)" stroke="#2a4060" stroke-width="3"/>
+  <!-- Left angle bracket < -->
+  <path d="M 100 72 L 52 128 L 100 184" fill="none" stroke="url(#accent)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right slash / -->
+  <path d="M 120 184 L 148 72" fill="none" stroke="url(#orange)" stroke-width="16" stroke-linecap="round"/>
+  <!-- Right angle bracket > -->
+  <path d="M 162 72 L 210 128 L 162 184" fill="none" stroke="url(#accent)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

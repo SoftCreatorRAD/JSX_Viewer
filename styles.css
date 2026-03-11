@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #0b1929;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ─── Toolbar ─────────────────────────────────────────────── */
+
+#toolbar {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 4px;
+  background: #111827;
+  border-bottom: 1px solid #1e293b;
+  z-index: 1000;
+}
+
+#open-btn {
+  padding: 5px 14px;
+  border-radius: 4px 0 0 4px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#open-btn:hover {
+  background: #334155;
+}
+
+/* ─── History Dropdown ────────────────────────────────────── */
+
+#history-wrapper {
+  position: relative;
+}
+
+#history-btn {
+  padding: 5px 8px;
+  border-radius: 0 4px 4px 0;
+  border: 1px solid #334155;
+  border-left: none;
+  background: #1e293b;
+  color: #94a3b8;
+  font-size: 12px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#history-btn:hover {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+#history-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 440px;
+  max-height: 400px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  z-index: 2000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#history-header {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #334155;
+  flex-shrink: 0;
+}
+
+#history-list {
+  overflow-y: auto;
+  flex: 1;
+  max-height: 356px;
+}
+
+.history-empty {
+  padding: 20px 12px;
+  text-align: center;
+  color: #475569;
+  font-size: 12px;
+}
+
+.history-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #293548;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-info {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.history-info:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.history-missing .history-info {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.history-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-missing .history-name::after {
+  content: ' (missing)';
+  color: #ef4444;
+  font-weight: 400;
+  font-size: 11px;
+}
+
+.history-path {
+  font-size: 10px;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.history-remove {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #475569;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.history-remove:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+/* ─── File Name ───────────────────────────────────────────── */
+
+#file-name {
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+/* ─── Content Areas ───────────────────────────────────────── */
+
+#jsx-root {
+  height: calc(100vh - 40px);
+  overflow: hidden;
+  position: relative;
+}
+
+#error-display {
+  padding: 30px 40px;
+  color: #ff6b6b;
+  background: #1a1a2e;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+  height: calc(100vh - 40px);
+  overflow: auto;
+}
